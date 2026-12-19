@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ChoreQuest turns your to-do list into a tiny arcade." />
+  <title>ChoreQuest — Play your way through the chores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="covers.css" />
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ChoreQuest home"><span class="brand-mark">✦</span><span>CHORE<span class="brand-accent">QUEST</span></span></a>
+    <div class="header-actions"><span class="live-pill"><i></i> PLAY MODE</span><button class="icon-button" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme">☼</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero reveal">
+      <div class="eyebrow"><span>01</span> YOUR QUEST BOARD</div>
+      <h1>Make chores<br><em>feel like play.</em></h1>
+      <div class="task-composer">
+        <label for="taskInput">What needs doing?</label>
+        <div class="composer-row"><input id="taskInput" autocomplete="off" placeholder="e.g. Clear the kitchen counter" maxlength="70" /><button class="primary-button" id="addTask">Add task <span>↗</span></button></div>
+      </div>
+      <div class="task-strip"><div class="task-strip-head"><span><strong id="taskCount">0</strong> TASKS LOADED</span><button class="text-button" id="clearTasks">Clear all</button></div><div class="task-list" id="taskList"><div class="empty-state">Your quest board is clear. Add a task to begin.</div></div></div>
+      <div class="reward-bar" aria-label="Your progress"><div class="reward-stat streak"><span>RETURN STREAK</span><strong id="streakValue">0 DAYS</strong></div><div class="reward-stat"><span>QUEST XP</span><strong id="xpValue">0</strong></div><div class="reward-stat"><span>COMPLETED</span><strong id="completedValue">0</strong></div></div>
+    </section>
+
+    <section class="games-section reveal" id="games">
+      <div class="section-heading"><div><div class="eyebrow"><span>02</span> PICK YOUR ARCADE RUN</div><h2>Choose your <em>distraction.</em></h2></div><div class="session-note"><span class="pulse"></span><span id="sessionStatus">2:00 SESSION AVAILABLE</span></div></div>
+      <div class="game-grid">
+        <article class="game-card target-card" data-game="target"><div class="card-top"><span class="game-number">01 / 03</span><span class="game-tag">AIM + FOCUS</span></div><div class="game-art target-art"><div class="target-ring outer"></div><div class="target-ring middle"></div><div class="target-ring bull"></div><div class="crosshair">+</div><div class="art-label">READY</div></div><div class="card-copy"><h3>Target Practice</h3><button class="game-button" data-start="target">Launch game <span>→</span></button></div></article>
+        <article class="game-card maze-card" data-game="wheel"><div class="card-top"><span class="game-number">02 / 03</span><span class="game-tag">LUCK + CHORES</span></div><div class="game-art maze-art"><div class="maze-grid"></div><div class="maze-player">✦</div><div class="maze-exit">SPIN</div><div class="art-label">PRIZE WHEEL</div></div><div class="card-copy"><h3>Chore Prize Wheel</h3><button class="game-button" data-start="wheel">Launch game <span>→</span></button></div></article>
+        <article class="game-card claw-card" data-game="claw"><div class="card-top"><span class="game-number">03 / 03</span><span class="game-tag">LUCK + CHAOS</span></div><div class="game-art claw-art"><div class="claw-machine"><div class="claw-cable"></div><div class="claw">⌄</div><div class="prize prize-one">✦</div><div class="prize prize-two">●</div><div class="prize prize-three">▲</div><div class="machine-base"></div></div><div class="art-label">JACKPOT?</div></div><div class="card-copy"><h3>Claw Machine</h3><button class="game-button" data-start="claw">Launch game <span>→</span></button></div></article>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true"><div class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-button" id="closeModal" aria-label="Close game">×</button><div class="modal-kicker" id="modalKicker">TARGET PRACTICE / LEVEL 01</div><h2 id="modalTitle">Ready, aim, <em>focus.</em></h2><p id="modalInstruction">Click the target as it moves. Every hit buys you momentum.</p><div class="mini-game" id="miniGame"><button class="start-session" id="startSession">Start 2-minute session <span>→</span></button></div><div class="timer-row"><span id="timerLabel">SESSION TIMER</span><strong id="timer">02:00</strong></div><div class="modal-actions"><button class="secondary-button" id="spinButton" disabled>Spin for a task <span>↻</span></button><button class="ghost-button" id="modalDone">Exit game</button></div></div></div>
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true"><div class="task-modal" role="dialog" aria-modal="true" aria-labelledby="taskTitle"><div class="eyebrow"><span>QUEST SELECTED</span></div><div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel">✦</div></div><h2 id="taskTitle">Your next move is...</h2><div class="selected-task" id="selectedTask">Spin to reveal a task</div><p class="task-modal-copy">Finish it and hit done, or pass the turn and spin again.</p><div class="task-modal-actions"><button class="primary-button" id="doneTask">Done — quest cleared <span>✓</span></button><button class="secondary-button" id="rerollTask">Ignore & spin again <span>↻</span></button></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
